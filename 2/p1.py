@@ -1,5 +1,3 @@
-from collections import defaultdict
-
 with open("input") as f:
     cmds = f.readline().strip()
 
