@@ -1,0 +1,25 @@
+from collections import defaultdict
+
+with open("input") as f:
+    cmds = f.readline().strip()
+
+    char_map = {
+        "r": 0,
+        "o": 1,
+        "y": 2,
+        "g": 3,
+        "b": 4,
+        "v": 5
+    }
+
+    curr = 0
+    res = 0
+    for char in cmds:
+        next = char_map[char]
+        if curr < next:
+            res += next - curr
+        else:
+            res += (5 - curr) + next + 1
+        curr = next
+
+    print(res)
